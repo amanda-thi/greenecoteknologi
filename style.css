@@ -5262,3 +5262,40 @@
 }
 section.cf-outsec { padding: 56px 0 72px; }
 section.cf-outsec .hh-out { margin-top: 0; }
+
+
+/* ===== Fokus jualan mesin ===== */
+.ms-sec { padding: 88px 0 72px; }
+.ms-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+.ms-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit; transition: transform .25s, box-shadow .25s; }
+.ms-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(15, 74, 42, .14); }
+.ms-card .ms-img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--soft); }
+.ms-card .ms-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.ms-card:hover .ms-img img { transform: scale(1.04); }
+.ms-card .ms-b { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.ms-card h3 { font-size: 1.3rem; margin: 0; }
+.ms-card p { color: var(--muted); margin: 0; font-size: .95rem; }
+.ms-card u { margin-top: auto; padding-top: 10px; color: var(--green); font-weight: 600; font-size: .92rem; text-decoration: none; }
+.ms-line { margin-top: 36px; }
+.ms-line h3 { font-size: 1.05rem; margin: 0 0 14px; color: var(--muted); font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+@media (max-width: 900px) { .ms-cards { grid-template-columns: 1fr; } .ms-sec { padding: 64px 0 48px; } }
+
+.ms-sub { position: sticky; top: 64px; z-index: 20; background: rgba(255, 255, 255, .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.ms-sub .wrap { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: none; }
+.ms-sub .wrap::-webkit-scrollbar { display: none; }
+.ms-sub a { flex: none; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-weight: 500; font-size: .9rem; }
+.ms-sub a:hover { border-color: var(--green); color: var(--green); }
+.ms-list-sec { padding-top: 24px; padding-bottom: 24px; }
+.ms-item { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 56px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 130px; }
+.ms-item:last-child { border-bottom: 0; }
+.ms-gal { display: grid; gap: 14px; }
+.ms-gal figure { margin: 0; border-radius: 20px; overflow: hidden; background: var(--soft); box-shadow: 0 10px 28px rgba(15, 74, 42, .12); }
+.ms-gal img, .ms-gal video { width: 100%; display: block; aspect-ratio: 2 / 1; object-fit: cover; }
+.ms-gal.ms-one video { aspect-ratio: 16 / 10; background: #000; }
+.ms-tx h2 { margin: 12px 0 10px; }
+.ms-tx .lede { margin-bottom: 4px; }
+.ms-spec { margin: 20px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.ms-spec > div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 16px; border-bottom: 1px solid var(--line); font-size: .93rem; }
+.ms-spec > div:last-child { border-bottom: 0; }
+.ms-spec dt { color: var(--muted); } .ms-spec dd { margin: 0; font-weight: 600; text-align: right; }
+@media (max-width: 900px) { .ms-item { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; scroll-margin-top: 120px; } .ms-sub { top: 58px; } }

@@ -176,7 +176,7 @@
           ];
           $("#track").innerHTML = PROD.map(
             (p) =>
-              `<a class="pcard ${p.k}" href="${PFX}produk/#${p.id}"><div class="pthumb">${p.art ? HHART[p.art] : ph(p.pk, "Foto " + p.t)}</div><h3>${p.n}</h3><p>${p.d}</p><u>Detail Produk →</u></a>`,
+              `<a class="pcard ${p.k}" href="${PFX}produk/#${p.id}"><div class="pthumb">${p.art ? HHART[p.art] : ph(p.pk, "Foto " + p.t)}</div><h3>${p.n}</h3><p>${p.d}</p><u>Lihat Hasil Olahan →</u></a>`,
           ).join("");
           $("#prodZ").innerHTML = PROD.map(
             (p) =>
@@ -1160,9 +1160,9 @@
           const T = {
             beranda: "PT Green Eco Teknologi",
             tentang: "Tentang Kami",
-            alat: "Alat dan Mesin",
-            produk: "Produk",
-            teknologi: "Teknologi",
+            alat: "Mesin",
+            produk: "Hasil Olahan",
+            teknologi: "Pisau dan Suku Cadang",
             industri: "Aplikasi Industri",
             legalitas: "Legalitas dan Sertifikasi",
             kontak: "Kontak",
@@ -1179,10 +1179,7 @@
               else a.removeAttribute("aria-current");
             });
             $$(".dd>button").forEach((dd, n) => {
-              const g =
-                n === 0
-                  ? ["tentang", "legalitas"]
-                  : ["alat", "teknologi", "industri"];
+              const g = [["alat", "teknologi", "produk"], ["tentang", "industri", "legalitas"]][n];
               if (g.includes(k)) dd.setAttribute("aria-current", "true");
               else dd.removeAttribute("aria-current");
             });
@@ -2740,6 +2737,86 @@
             if (location.hash === "#metode-cilegon") show("b");
             else show("a");
           })();
+          /* terjemahan tambahan: fokus jualan mesin */
+          Object.assign(TR, {
+            "Mesin": ["Machines", "기계"],
+            "Lihat Hasil Olahan →": ["See Output →", "결과물 보기 →"],
+            "Pisau dan Suku Cadang": ["Blades and Spare Parts", "블레이드 및 예비 부품"],
+            "Hasil Olahan": ["Processed Output", "처리 결과물"],
+            "Industri": ["Industries", "산업"],
+            "Mesin Shredder, Crusher, dan Washing Tub": ["Shredder, Crusher, and Washing Tub Machines", "슈레더, 크러셔, 세척조 기계"],
+            "Dirancang dan diproduksi sendiri di Cilegon, diuji langsung di lapangan Indonesia.": ["Designed and manufactured in-house in Cilegon, tested in the field in Indonesia.", "칠레곤에서 자체 설계·제작하고 인도네시아 현장에서 직접 시험했습니다."],
+            "Minta Penawaran": ["Request a Quote", "견적 요청"],
+            "Lihat Mesin Kami": ["See Our Machines", "당사 기계 보기"],
+            "Mesin Kami": ["Our Machines", "당사 기계"],
+            "Tiga mesin utama untuk lini daur ulang dan pengolahan sampah. Pilih mesin untuk melihat detail dan minta penawaran.": ["Three core machines for recycling and waste processing lines. Pick a machine to see details and request a quote.", "재활용 및 폐기물 처리 라인을 위한 핵심 기계 3종입니다. 기계를 선택해 자세한 내용을 보고 견적을 요청하세요."],
+            "Single Shaft Shredder": ["Single Shaft Shredder", "단축 슈레더"],
+            "Crusher": ["Crusher", "크러셔"],
+            "Washing Tub": ["Washing Tub", "세척조"],
+            "Tahap 1": ["Stage 1", "1단계"],
+            "Tahap 2": ["Stage 2", "2단계"],
+            "Tahap 3": ["Stage 3", "3단계"],
+            "Pencacah satu poros: memecah material menjadi potongan lebih kecil di awal lini.": ["Single-shaft shredder: breaks material into smaller pieces at the start of the line.", "단축 파쇄기: 라인 초기에 재료를 더 작은 조각으로 파쇄합니다."],
+            "Penghancur dengan hasil seragam. Lebih dari 95% hasil sesuai ukuran standar.": ["Crusher with uniform output. More than 95% of output meets the standard size.", "균일한 결과물을 만드는 분쇄기. 95% 이상이 표준 크기에 맞습니다."],
+            "Bak pencuci: membersihkan hasil cacahan sebelum diproses lebih lanjut.": ["Washing tub: cleans shredded material before further processing.", "세척조: 추가 처리 전에 파쇄된 재료를 세척합니다."],
+            "Lihat detail dan minta penawaran →": ["See details and request a quote →", "자세히 보기 및 견적 요청 →"],
+            "Urutan lini": ["Line sequence", "라인 순서"],
+            "Semua Mesin": ["All Machines", "모든 기계"],
+            "Mesin kami dirancang sendiri dan sudah terpasang di proyek utama kami, revitalisasi TPSA Bagendung di Kota Cilegon, untuk menaikkan kapasitas olah dan kualitas bahan bakar SRF.": ["Our machines are designed in-house and installed in our main project, the revitalization of the Bagendung landfill in Cilegon, to raise processing capacity and SRF fuel quality.", "당사 기계는 자체 설계되었으며 주요 프로젝트인 칠레곤 바겐둥 매립지 재정비에 설치되어 처리 용량과 SRF 연료 품질을 높입니다."],
+            "jenis hasil olahan dari mesin kami: SRF, pipa komposit, larva BSF, dan pupuk organik": ["types of output from our machines: SRF, composite pipes, BSF larvae, and organic fertilizer", "당사 기계의 결과물 종류: SRF, 복합 파이프, BSF 유충, 유기질 비료"],
+            "Suku Cadang: Pisau yang Lebih Awet": ["Spare Parts: Longer-Lasting Blades", "예비 부품: 더 오래가는 블레이드"],
+            "Lihat Pisau dan Suku Cadang": ["See Blades and Spare Parts", "블레이드 및 예비 부품 보기"],
+            "Hasil Olahan dari Mesin Kami": ["Output from Our Machines", "당사 기계의 결과물"],
+            "Yang dihasilkan lini mesin kami dari sampah, siap dimanfaatkan.": ["What our machine lines produce from waste, ready to use.", "당사 기계 라인이 폐기물로 만들어 내는 바로 활용 가능한 결과물입니다."],
+            "Semua Hasil Olahan": ["All Processed Output", "모든 결과물"],
+            "Hasil olahan sebelumnya": ["Previous output", "이전 결과물"],
+            "Hasil olahan berikutnya": ["Next output", "다음 결과물"],
+            "Daftar hasil olahan": ["List of processed output", "결과물 목록"],
+                        "Contoh penerapan: TPSA Bagendung": ["Example installation: Bagendung Landfill", "적용 사례: 바겐둥 매립지"],
+            "Begini mesin kami bekerja di fasilitas nyata, dari sampah masuk sampai menjadi hasil olahan. Detail teknis setiap tahap ada di bawah.": ["This is how our machines work in a real facility, from incoming waste to processed output. Technical details for each stage are below.", "실제 시설에서 당사 기계가 폐기물 입고부터 결과물 생산까지 어떻게 작동하는지 보여 드립니다. 각 단계의 기술 세부 사항은 아래에 있습니다."],
+            "Mesin Kami di TPSA Bagendung": ["Our Machines at Bagendung Landfill", "바겐둥 매립지의 당사 기계"],
+            "Mesin untuk Pengolahan Sampah": ["Machines for Waste Processing", "폐기물 처리를 위한 기계"],
+            "Shredder, crusher, dan washing tub rancangan sendiri, sudah diuji langsung di lapangan.": ["In-house designed shredder, crusher, and washing tub, tested directly in the field.", "자체 설계한 슈레더, 크러셔, 세척조이며 현장에서 직접 시험했습니다."],
+            "Mesin untuk pengolahan sampah: shredder, crusher, dan washing tub rancangan sendiri, sudah diuji di lapangan. Tersedia juga Pisau Crusher dan Cutter Shredder. Minta penawaran.": ["Machines for waste processing: in-house designed shredder, crusher, and washing tub, field-tested. Crusher blades and shredder cutters also available. Request a quote.", "폐기물 처리용 기계: 자체 설계한 슈레더, 크러셔, 세척조이며 현장 시험을 마쳤습니다. 크러셔 블레이드와 슈레더 커터도 공급합니다. 견적 요청."],
+            "Contoh penerapan": ["Example installation", "적용 사례"],
+            "Lini Mesin di TPSA Bagendung": ["Machine Line at Bagendung Landfill", "바겐둥 매립지의 기계 라인"],
+            "Begini mesin kami bekerja di fasilitas nyata, dari sampah masuk sampai menjadi hasil olahan.": ["This is how our machines work in a real facility, from incoming waste to processed output.", "실제 시설에서 당사 기계가 폐기물 입고부터 결과물 생산까지 어떻게 작동하는지 보여 드립니다."],
+            "Butuh Mesin untuk Lini Anda?": ["Need Machines for Your Line?", "라인에 필요한 기계가 있으신가요?"],
+            "Ceritakan kebutuhan dan jenis material Anda. Kami siapkan penawaran mesin atau suku cadang.": ["Tell us your needs and material type. We will prepare a quote for machines or spare parts.", "필요 사항과 재료 종류를 알려 주세요. 기계 또는 예비 부품 견적을 준비해 드립니다."],
+            "Single shaft shredder, crusher, dan washing tub rancangan sendiri, plus mesin penyortir. Pisau dan suku cadang juga tersedia.": ["In-house designed single shaft shredder, crusher, and washing tub, plus a sorting machine. Blades and spare parts are also available.", "자체 설계한 단축 슈레더, 크러셔, 세척조와 선별기. 블레이드와 예비 부품도 공급합니다."],
+            "WhatsApp": ["WhatsApp", "WhatsApp"],
+            "Tanya via WhatsApp": ["Ask via WhatsApp", "WhatsApp으로 문의"],
+            "Penyortir": ["Sorter", "선별기"],
+            "Suku Cadang": ["Spare Parts", "예비 부품"],
+            "Tahap 1 · Pencacah": ["Stage 1 · Shredder", "1단계 · 파쇄기"],
+            "Tahap 2 · Penghancur": ["Stage 2 · Crusher", "2단계 · 분쇄기"],
+            "Tahap 3 · Pencuci": ["Stage 3 · Washer", "3단계 · 세척기"],
+            "Pencacah satu poros untuk memecah material menjadi potongan lebih kecil di awal lini, sebelum masuk crusher.": ["Single-shaft shredder that breaks material into smaller pieces at the start of the line, before the crusher.", "라인 초기에 크러셔 투입 전 재료를 더 작은 조각으로 파쇄하는 단축 슈레더입니다."],
+            "Dirancang dan diproduksi sendiri di Cilegon, disesuaikan dengan kebutuhan pelanggan dan jenis material.": ["Designed and manufactured in-house in Cilegon, tailored to customer needs and material type.", "칠레곤에서 자체 설계·제작하며 고객 요구와 재료 종류에 맞춥니다."],
+            "Cutter modular: hanya komponen yang aus yang diganti, hook dan side cutter bisa diregenerasi 2–3 kali.": ["Modular cutter: only worn parts are replaced; hook and side cutter can be regenerated 2–3 times.", "모듈형 커터: 마모된 부품만 교체하며 훅과 사이드 커터는 2~3회 재생할 수 있습니다."],
+            "Cutter Shredder pengganti tersedia sebagai suku cadang.": ["Replacement shredder cutters are available as spare parts.", "교체용 슈레더 커터를 예비 부품으로 공급합니다."],
+            "Penghancur yang dikembangkan sesuai sifat sampah rumah tangga Indonesia dan cara kerja pekerja di sini.": ["A crusher developed for the nature of Indonesian household waste and how workers operate here.", "인도네시아 생활 폐기물의 특성과 현지 작업 방식에 맞춰 개발한 분쇄기입니다."],
+            "Lebih dari 95% hasil hancuran sesuai ukuran standar, dibanding kurang dari 60% pada mesin biasa.": ["More than 95% of crushed output meets the standard size, versus under 60% for ordinary machines.", "분쇄물의 95% 이상이 표준 크기에 맞으며, 일반 기계는 60% 미만입니다."],
+            "Ukuran produk hancuran 200 mm × 100 mm.": ["Crushed output size 200 mm × 100 mm.", "분쇄물 크기 200 mm × 100 mm."],
+            "Dirancang agar mesin tidak berhenti walau material masuk sekaligus dalam jumlah besar.": ["Designed so the machine keeps running even when a large amount of material enters at once.", "많은 양의 재료가 한꺼번에 들어와도 멈추지 않도록 설계되었습니다."],
+            "Sudah diuji langsung di lapangan di Cilegon.": ["Field-tested in Cilegon.", "칠레곤 현장에서 직접 시험했습니다."],
+            "Bak pencuci untuk membersihkan hasil cacahan dari tanah, pasir, dan kotoran sebelum diproses lebih lanjut.": ["Washing tub that cleans shredded material of soil, sand, and dirt before further processing.", "추가 처리 전에 파쇄된 재료의 흙, 모래, 오물을 씻어내는 세척조입니다."],
+            "Bagian dari lini daur ulang setelah shredder dan crusher.": ["Part of the recycling line after the shredder and crusher.", "슈레더와 크러셔 다음에 오는 재활용 라인의 일부입니다."],
+            "Dirancang dan disesuaikan dengan kebutuhan pelanggan dan jenis material.": ["Designed and tailored to customer needs and material type.", "고객 요구와 재료 종류에 맞춰 설계합니다."],
+            "Mesin Penyortir": ["Sorting Machine", "선별기"],
+            "Satu Lini, Tiga Tahap": ["One Line, Three Stages", "하나의 라인, 세 단계"],
+            "Shredder, crusher, dan washing tub bisa dipasang berurutan sebagai satu lini, atau dipesan satuan sesuai kebutuhan.": ["Shredder, crusher, and washing tub can be installed in sequence as one line, or ordered individually.", "슈레더, 크러셔, 세척조는 하나의 라인으로 순차 설치하거나 개별 주문할 수 있습니다."],
+            "Pilih mesin": ["Choose a machine", "기계 선택"],
+            "Hasil Olahan Mesin Kami": ["Output from Our Machines", "당사 기계의 결과물"],
+            "Hasil yang dihasilkan dari sampah oleh lini mesin rancangan kami.": ["What our in-house designed machine lines produce from waste.", "자체 설계한 기계 라인이 폐기물로 만들어 내는 결과물입니다."],
+            "Ingin Menghasilkan Ini dengan Mesin Kami?": ["Want to Produce This with Our Machines?", "당사 기계로 이것을 생산하고 싶으신가요?"],
+            "Hubungi tim kami untuk konsultasi mesin dan peluang kerja sama.": ["Contact our team for machine consultation and partnership opportunities.", "기계 상담 및 협력 기회에 대해 문의해 주세요."],
+            "Mesin shredder, crusher, dan washing tub rancangan sendiri, plus suku cadang: Pisau Crusher dan Cutter Shredder.": ["In-house designed shredder, crusher, and washing tub machines, plus spare parts: Crusher Blades and Shredder Cutters.", "자체 설계한 슈레더, 크러셔, 세척조 기계와 예비 부품: 크러셔 블레이드 및 슈레더 커터."],
+            "Mesin shredder, crusher, dan washing tub untuk daur ulang dan pengolahan sampah, dirancang dan diproduksi sendiri. Tersedia juga Pisau Crusher dan Cutter Shredder. Minta penawaran, Cilegon.": ["Shredder, crusher, and washing tub machines for recycling and waste processing, designed and manufactured in-house. Crusher blades and shredder cutters also available. Request a quote, Cilegon.", "재활용 및 폐기물 처리를 위한 슈레더, 크러셔, 세척조 기계를 자체 설계·제작합니다. 크러셔 블레이드와 슈레더 커터도 공급합니다. 칠레곤, 견적 요청."],
+            "Single shaft shredder, crusher, washing tub, dan mesin penyortir rancangan sendiri, sudah diuji di lapangan. Pisau dan suku cadang tersedia. Minta penawaran.": ["In-house designed single shaft shredder, crusher, washing tub, and sorting machine, field-tested. Blades and spare parts available. Request a quote.", "자체 설계한 단축 슈레더, 크러셔, 세척조, 선별기이며 현장 시험을 마쳤습니다. 블레이드와 예비 부품 공급. 견적 요청."],
+            "Hasil olahan dari lini mesin kami: SRF (Solid Recovered Fuel), pipa dan manhole komposit plastik, larva BSF, dan pupuk organik. Hubungi kami untuk mesin dan kerja sama.": ["Output from our machine lines: SRF (Solid Recovered Fuel), composite plastic pipes and manholes, BSF larvae, and organic fertilizer. Contact us for machines and partnerships.", "당사 기계 라인의 결과물: SRF(고형 회수 연료), 플라스틱 복합 파이프 및 맨홀, BSF 유충, 유기질 비료. 기계 및 협력 문의."],
+            "Hasil Olahan Mesin: SRF, Pipa Komposit, Larva BSF, Pupuk Organik": ["Machine Output: SRF, Composite Pipes, BSF Larvae, Organic Fertilizer", "기계 결과물: SRF, 복합 파이프, BSF 유충, 유기질 비료"],
+          });
           let LANG = "id";
           try {
             const s = localStorage.getItem("lang");
